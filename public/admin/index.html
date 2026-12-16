@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>提問管理 · 悄問 HushAsk</title>
+  <link rel="stylesheet" href="/assets/app.css?v=dev">
+  <script type="module" src="/assets/admin.js?v=dev"></script>
+</head>
+<body class="admin-page">
+  <section class="login" id="login-view" hidden>
+    <form class="login-card" id="login-form">
+      <h1>提問管理後台</h1>
+      <label for="password">管理密碼</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button class="btn-primary" type="submit">登入</button>
+    </form>
+  </section>
+
+  <div class="admin" id="admin-view" hidden>
+    <header class="topbar">
+      <h1>提問管理</h1>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="refresh" type="button">重新整理</button>
+        <button class="btn-ghost" id="logout" type="button">登出</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>各來源題數</h2>
+      <div class="stats" id="stats"></div>
+      <p class="hint" id="other-values" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2>分享連結</h2>
+      <details class="title-settings" id="title-settings">
+        <summary>頁面與分享標題</summary>
+        <form id="settings-form">
+          <fieldset id="settings-fields" disabled>
+            <label>頁面標題
+              <input id="page-title" type="text" aria-describedby="page-title-hint" autocomplete="off">
+              <span class="hint" id="page-title-hint">顯示在提問頁和瀏覽器分頁。留空使用預設標題。</span>
+            </label>
+            <label>分享標題
+              <input id="share-title" type="text" aria-describedby="share-title-hint" autocomplete="off">
+              <span class="hint" id="share-title-hint">顯示在社群連結預覽。留空沿用頁面標題。</span>
+            </label>
+          </fieldset>
+          <div class="settings-actions">
+            <button type="submit" id="save-settings" class="btn-primary small" disabled>儲存標題</button>
+            <button type="button" id="retry-settings" class="btn-secondary small" hidden>重新載入</button>
+            <span role="status" id="settings-status"></span>
+          </div>
+          <p class="hint">每個標題最多 80 字。社群平台可能暫時顯示舊的預覽。</p>
+        </form>
+      </details>
+      <p class="hint">把對應的連結貼到各平台，收到的問題就會自動標上來源。</p>
+      <div class="links" id="links"></div>
+    </section>
+
+    <section class="panel">
+      <div class="filters">
+        <div class="seg" role="tablist" aria-label="狀態" id="status-tabs">
+          <button data-status="active" class="on">處理中</button>
+          <button data-status="new">未回覆</button>
+          <button data-status="answered">已回覆</button>
+          <button data-status="archived">封存</button>
+          <button data-status="all">全部</button>
+        </div>
+        <label class="select">來源
+          <select id="source-filter"><option value="all">全部來源</option></select>
+        </label>
+      </div>
+      <ul class="qlist" id="qlist"></ul>
+      <p class="empty" id="empty" hidden>這裡還沒有問題</p>
+      <button class="btn-secondary more" id="more" type="button" hidden>載入更多</button>
+    </section>
+  </div>
+
+  <dialog class="modal" id="story-modal">
+    <form method="dialog" class="modal-inner" id="story-form">
+      <header class="modal-head">
+        <h2>產生回覆圖片</h2>
+        <button class="btn-ghost" value="close" aria-label="關閉">✕</button>
+      </header>
+      <div class="story-body">
+        <canvas id="story-canvas" width="1080" height="1920" aria-label="限動圖片預覽"></canvas>
+        <div class="story-controls">
+          <fieldset>
+            <legend>尺寸</legend>
+            <div class="themes" id="formats"></div>
+          </fieldset>
+          <fieldset>
+            <legend>配色</legend>
+            <div class="themes" id="themes"></div>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="show-answer"> 圖上附我的回答</label>
+          <label for="answer-input">我的回答（會一起存起來）</label>
+          <textarea id="answer-input" rows="4" maxlength="500" placeholder="可留空，到 IG 再打字回覆"></textarea>
+          <p class="hint" id="story-note"></p>
+          <div class="story-actions">
+            <button class="btn-primary" type="button" id="download">下載 PNG</button>
+            <button class="btn-secondary" type="button" id="share" hidden>分享到 IG…</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

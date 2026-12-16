@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="ask-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#C8102E" id="theme-color">
+  <title>悄問 HushAsk</title>
+  <meta name="description" content="不用登入就能送出問題。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="悄問 HushAsk">
+  <meta property="og:description" content="不用登入就能送出問題。">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="悄問 HushAsk">
+  <link rel="stylesheet" href="/assets/app.css?v=dev">
+  <!-- 先套用提問者上次選的風格，避免閃一下預設色 -->
+  <script src="/assets/style-boot.js?v=dev"></script>
+  <script type="module" src="/assets/ask.js?v=dev"></script>
+</head>
+<body class="ask-page">
+  <main class="ask-wrap">
+    <header class="ask-head">
+      <h1 class="prompt" id="prompt">悄問 HushAsk</h1>
+      <!-- 風格切換：標題右邊三顆色點；回覆圖片也會用選的這款 -->
+      <fieldset class="style-pick" title="換個風格（回覆圖片也會用這個風格）">
+        <legend class="sr-only">換個風格，回覆圖片也會用這個風格</legend>
+        <div class="style-opts" id="style-opts"></div>
+        <!-- 第一次來（還沒換過風格）才出現的小提示；換過一次就不再出現 -->
+        <span class="style-hint" id="style-hint" aria-hidden="true" hidden>點這裡換風格 ✨</span>
+      </fieldset>
+    </header>
+    <section class="ask-card" id="ask-card">
+      <form id="ask-form" novalidate>
+        <label class="field-label" for="body">你的問題</label>
+        <textarea id="body" name="body" rows="5" maxlength="300" placeholder="想問什麼都可以" required></textarea>
+        <!-- 蜜罐欄位：給機器人填的，真人看不到 -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">網站</label>
+          <input id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="ask-meta">
+          <span id="counter">0 / 300</span>
+        </div>
+        <!-- Cloudflare Turnstile 人機驗證：大多數人看不到，只有可疑時才會出現一個勾選框 -->
+        <div class="turnstile" id="turnstile"></div>
+        <p class="form-error" id="error" role="alert" hidden></p>
+        <button class="btn-primary" id="submit" type="submit" disabled>匿名送出</button>
+      </form>
+      <div class="sent" id="sent" hidden>
+        <div class="sent-icon" aria-hidden="true">✓</div>
+        <h2>送出了！</h2>
+        <p>已收到你的提問了！</p>
+        <button class="btn-secondary" id="again" type="button">再問一題</button>
+      </div>
+    </section>
+    <p class="privacy">不用登入，請別在問題中留下個人資料。</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 本機使用 Wrangler 模擬 D1 與 R2。正式部署前請參考 docs/DEPLOY.md。
+name = "my-hushask"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "public"
+send_metrics = false
+
+[vars]
+OWNER_NAME = "站主"
+PROMPT = "悄問 HushAsk"
+SITE_LABEL = ""
+DEFAULT_STYLE = "xmas-red"
+# 正式站填公開的 site key。本機由 .dev.vars 覆蓋。
+TURNSTILE_SITE_KEY = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "my-hushask-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "STORIES"
+bucket_name = "my-hushask-stories"

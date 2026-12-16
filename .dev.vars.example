@@ -1,0 +1,7 @@
+# 本機欄位說明。請讓 npm start 自動產生 .dev.vars，勿直接複製這份空白範本。
+ADMIN_PASSWORD=
+SESSION_SECRET=
+IP_SALT=
+# 本機請用 Cloudflare 的測試金鑰，正式金鑰設定見 docs/DEPLOY.md。
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
